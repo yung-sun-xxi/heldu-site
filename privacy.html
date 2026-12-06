@@ -11,9 +11,9 @@
     <section class="card">
       <div class="eyebrow">Privacy</div>
       <h1>Heldu Privacy Policy</h1>
-      <p class="muted">Effective date: November 28, 2026</p>
+      <p class="muted">Effective date: December 6, 2026</p>
 
-      <p>Heldu has no accounts, no ads and no analytics or tracking tools. It does not collect personal data about you, and it does not sell or share any.</p>
+      <p>Heldu has no accounts, no ads and no analytics or tracking tools. The only thing it collects is feedback you choose to send, described below, and it does not sell or share any data.</p>
 
       <h2>Location</h2>
       <p>Heldu asks for your location while you use the app, to show you on the map, to find stops and stations near you and to plan trips from where you are. If you start a trip, it keeps using your location in the background until the trip ends, and not otherwise. Your location is not stored on any server.</p>
@@ -21,15 +21,28 @@
       <h2>What leaves your phone</h2>
       <ul>
         <li><strong>Route planning and timetables.</strong> The app sends the start and destination of a route, and the stops you open, to the Heldu server, which answers from public timetable data. The server keeps no log of requests, so it holds no history of your trips.</li>
-        <li><strong>Weather and air quality.</strong> For the weather badge on the map, the app sends the point at the centre of the map to the Heldu server. The server rounds it to a grid cell about 5 km across and asks Open-Meteo for that cell's weather, so Open-Meteo never sees your point. The air quality level comes from the European Environment Agency's public measurements, which the server downloads on its own; nothing about you is sent to the agency. The server keeps no log of these requests either.</li>
-        <li><strong>App check.</strong> So that only the real Heldu app can use the Heldu server, the app proves itself with Apple's App Attest. The server keeps the public key of that check and a counter, so it can recognise the same copy of the app later. The key is made for this purpose only, says nothing about who you are, and is not linked to any request, place or trip.</li>
+        <li><strong>Weather and air quality.</strong> For the weather badge on the map, the app sends the point at the center of the map to the Heldu server. The server rounds it to a grid cell about 5 km across and asks Open-Meteo for that cell's weather, so Open-Meteo never sees your point. The air quality level comes from the European Environment Agency's public measurements, which the server downloads on its own; nothing about you is sent to the agency. The server keeps no log of these requests either.</li>
+        <li><strong>App check.</strong> So that only the real Heldu app can use the Heldu server, the app proves itself with Apple's App Attest. The server keeps the public key of that check and a counter, so it can recognize the same copy of the app later. The key is made for this purpose only, says nothing about who you are, and is not linked to any request, place or trip.</li>
         <li><strong>Live bus and metro arrivals.</strong> The app asks the Heldu server for the TMB stop you look at, and the server asks TMB in its own name, so TMB never sees your IP address. The server keeps no log of these requests.</li>
         <li><strong>Bicing and AMBici stations.</strong> The app asks Bicing's and AMBici's public services directly for their stations. Like any internet request, these reach those services with your IP address, under their own policies.</li>
         <li><strong>Map and place search.</strong> The map and its search are Apple Maps, under Apple's own privacy policy.</li>
       </ul>
 
-      <h2>Stored on your device only</h2>
-      <p>Your settings, the modes you picked, recent searches, favourites and technical diagnostics (crash and performance reports, a short app log) stay on your phone. If you turn on tester mode and mark a route list as odd, that mark is saved on your phone too. None of this is sent anywhere. "Erase all data" in Settings, or deleting the app, removes it.</p>
+      <h2>Feedback</h2>
+      <p>Feedback is sent only when you write it and tap Send, in the form that "Send feedback" in Settings, or shaking the phone, opens. It contains:</p>
+      <ul>
+        <li>the text you write;</li>
+        <li>the app's version and build, the iOS version and the iPhone model;</li>
+        <li>the app log, if "Attach the app log" is on, as it is unless you turn it off. The log records technical events: what the app did and when, how long requests took, whether they worked and which errors came up. It does not record your location, the places you search for or open, or your routes.</li>
+      </ul>
+      <p>The app sends it to the Heldu server, which passes it to a Telegram chat that only the developer reads and then deletes it from the server. Telegram stores the message under its own privacy policy. Feedback carries no name, account or device identifier, so it is not linked to you, except by what you write in it yourself. To have a message you sent deleted, write to <a href="mailto:feedback@heldu.app"><code>feedback@heldu.app</code></a> and say roughly when you sent it.</p>
+      <p>If the form cannot reach the server, it offers to send the same feedback by email instead, from your own mail app to <code>feedback@heldu.app</code>; that email then reaches the developer like any other.</p>
+
+      <h2>Stored on your device</h2>
+      <p>Your settings, the modes you picked, recent searches, favorites and technical diagnostics (crash and performance reports, a short app log) stay on your phone. If you turn on tester mode and mark a route list as odd, that mark is saved on your phone too. None of this leaves your phone, except the app log when you attach it to feedback, and the copy in iCloud if you turn it on (below). "Erase all data" in Settings, or deleting the app, removes it.</p>
+
+      <h2>iCloud copy</h2>
+      <p>If you turn on "Keep a copy in iCloud" in Settings, Heldu copies your favorites, saved lines, recent searches, the modes and map icons you hid, and a few settings (map type, search history on or off, shake to send feedback) to your own private iCloud storage, so your other devices signed in to the same Apple Account get them. The copy is under Apple's privacy policy, and the developer cannot see it. It is off unless you turn it on. Turning it off, or "Erase all data", deletes the copy.</p>
 
       <h2>Apple Watch and Live Activities</h2>
       <p>During a trip, your iPhone sends the trip's route and current step to Heldu on your Apple Watch, directly between your own devices, and shows the trip on the Lock Screen as a Live Activity. Neither goes through the Heldu server.</p>
@@ -38,7 +51,7 @@
       <p>During a trip, Heldu can notify you, for example when a faster option appears or a return station fills up. These notifications are produced on your phone.</p>
 
       <h2>Children</h2>
-      <p>Heldu collects no personal data from anyone, children included.</p>
+      <p>Heldu asks no one for personal data, children included. Feedback holds only what its sender chooses to write.</p>
 
       <h2>Changes</h2>
       <p>If this policy changes, the new version appears on this page with a new effective date.</p>
