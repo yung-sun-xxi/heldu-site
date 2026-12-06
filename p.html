@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Heldu</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="page">
+    <section class="card" id="card">
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 class="share-title" id="title"></h1>
+      <p class="muted share-coords" id="coords" hidden></p>
+      <p class="muted" id="hint" hidden></p>
+      <div class="actions" id="actions" hidden>
+        <a class="button primary" id="google" rel="noopener"></a>
+        <a class="button" id="apple" rel="noopener" hidden></a>
+        <a class="button" id="heldu" hidden></a>
+      </div>
+      <noscript><p class="muted">This page needs JavaScript to show the shared place.</p></noscript>
+    </section>
+
+    <section class="store" id="store" hidden>
+      <img src="./heldu-icon.png" width="60" height="60" alt="">
+      <div class="store-text">
+        <div class="store-name">Heldu</div>
+        <div class="store-sub" id="store-sub"></div>
+        <div class="store-free" id="store-free"></div>
+      </div>
+      <a class="get" id="get" href="https://apps.apple.com/app/id6828859878" rel="noopener"></a>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    var TEXT = {
+      en: {
+        from: "Shared from Heldu", place: "Shared place",
+        google: "Open in Google Maps", apple: "Open in Apple Maps", heldu: "Open in Heldu",
+        bad: "This link is incomplete", badHint: "Ask the sender to share the place again.",
+        sub: "Live Barcelona transit & bikes", free: "Free · App Store", get: "Get"
+      },
+      es: {
+        from: "Compartido desde Heldu", place: "Lugar compartido",
+        google: "Abrir en Google Maps", apple: "Abrir en Apple Maps", heldu: "Abrir en Heldu",
+        bad: "Este enlace está incompleto", badHint: "Pide a quien te lo envió que vuelva a compartir el lugar.",
+        sub: "Transporte y Bicing en directo", free: "Gratis · App Store", get: "Obtener"
+      },
+      ca: {
+        from: "Compartit des de Heldu", place: "Lloc compartit",
+        google: "Obre a Google Maps", apple: "Obre a Apple Maps", heldu: "Obre a Heldu",
+        bad: "Aquest enllaç està incomplet", badHint: "Demana a qui te l'ha enviat que torni a compartir el lloc.",
+        sub: "Transport i Bicing en directe", free: "Gratuït · App Store", get: "Obté"
+      }
+    };
+
+    function pickLanguage() {
+      var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < list.length; i++) {
+        var primary = String(list[i] || "").toLowerCase().split("-")[0];
+        if (TEXT[primary]) return primary;
+      }
+      return "en";
+    }
+
+    function isApplePhoneOrTablet() {
+      var ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod/.test(ua)) return true;
+      // iPadOS asks for desktop sites with a Mac user agent, but has a touch screen.
+      return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    }
+
+    var NUMBER = /^-?\d{1,3}(\.\d+)?$/;
+
+    // Returns {lat, lon, name} or null. The name may be empty.
+    function parse(fragment) {
+      if (!fragment) return null;
+      var parts = fragment.split(",");
+      if (parts.length < 2) return null;
+      if (!NUMBER.test(parts[0]) || !NUMBER.test(parts[1])) return null;
+      var lat = parseFloat(parts[0]), lon = parseFloat(parts[1]);
+      if (!(Math.abs(lat) <= 90) || !(Math.abs(lon) <= 180)) return null;
+      var name = "";
+      if (parts.length > 2 && parts[2] !== "") {
+        try { name = decodeURIComponent(parts[2]); } catch (e) { return null; }
+      }
+      return { lat: lat, lon: lon, name: name.trim() };
+    }
+
+    function $(id) { return document.getElementById(id); }
+
+    function render() {
+      var lang = pickLanguage();
+      var t = TEXT[lang];
+      var apple = isApplePhoneOrTablet();
+      document.documentElement.lang = lang;
+
+      $("store").hidden = !apple;
+      $("store-sub").textContent = t.sub;
+      $("store-free").textContent = t.free;
+      $("get").textContent = t.get;
+
+      var fragment = location.hash.charAt(0) === "#" ? location.hash.slice(1) : "";
+      var place = parse(fragment);
+
+      if (!place) {
+        $("eyebrow").textContent = "Heldu";
+        $("title").textContent = t.bad;
+        $("hint").textContent = t.badHint;
+        $("hint").hidden = false;
+        $("coords").hidden = true;
+        $("actions").hidden = true;
+        return;
+      }
+
+      var lat = place.lat.toFixed(6), lon = place.lon.toFixed(6);
+      var coords = lat + ", " + lon;
+      var named = place.name !== "";
+
+      $("eyebrow").textContent = named ? t.from : t.place;
+      $("title").textContent = named ? place.name : coords;
+      $("coords").textContent = named ? coords : t.from;
+      $("coords").hidden = false;
+      $("hint").hidden = true;
+
+      var google = $("google");
+      google.textContent = t.google;
+      google.href = "https://www.google.com/maps/search/?api=1&query=" + lat + "%2C" + lon;
+
+      var appleLink = $("apple");
+      appleLink.textContent = t.apple;
+      appleLink.href = "https://maps.apple.com/?ll=" + lat + "," + lon + "&q=" + encodeURIComponent(named ? place.name : lat + "," + lon);
+      appleLink.hidden = !apple;
+
+      // The custom scheme only does something on an iPhone or iPad with Heldu installed.
+      var heldu = $("heldu");
+      heldu.textContent = t.heldu;
+      heldu.href = "heldu://p#" + fragment;
+      heldu.hidden = !apple;
+
+      $("actions").hidden = false;
+    }
+
+    render();
+    window.addEventListener("hashchange", render);
+  })();
+  </script>
+</body>
+</html>
