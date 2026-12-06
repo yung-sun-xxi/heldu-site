@@ -128,7 +128,7 @@
 
     var NUMBER = /^-?\d{1,3}(\.\d+)?$/;
 
-    // Returns {lat, lon, name, point} or null. The name may be empty; point is true for kind "pt".
+    // Returns {lat, lon, name, kind} or null. The name may be empty; kind is the 4th field, "" when absent.
     function parse(fragment) {
       if (!fragment) return null;
       var parts = fragment.split(",");
@@ -140,7 +140,7 @@
       if (parts.length > 2 && parts[2] !== "") {
         try { name = decodeURIComponent(parts[2]); } catch (e) { return null; }
       }
-      return { lat: lat, lon: lon, name: name.trim(), point: parts[3] === "pt" };
+      return { lat: lat, lon: lon, name: name.trim(), kind: parts.length > 3 ? parts[3] : "" };
     }
 
     function $(id) { return document.getElementById(id); }
@@ -176,11 +176,12 @@
       $("title").textContent = named ? place.name : t.loc;
       $("hint").hidden = true;
 
-      // A named place, stop or bike station is searched by name, centered on its point, so
-      // Google lists the place first. A point (or no name) is a bare pin on the coordinates.
+      // Google searches by name, centered on the point, only for a place: a name and no 4th field.
+      // Google does not know our stop and Bicing station names (a Bicing name is a street address),
+      // so a stop, a bike station, a point, any other kind or a missing name gets a pin on the coordinates.
       var google = $("google");
       $("google-t").textContent = t.google;
-      google.href = named && !place.point
+      google.href = named && place.kind === ""
         ? "https://www.google.com/maps/search/" + encodeURIComponent(place.name) + "/@" + lat + "," + lon + ",17z"
         : "https://www.google.com/maps/search/?api=1&query=" + lat + "%2C" + lon;
 
