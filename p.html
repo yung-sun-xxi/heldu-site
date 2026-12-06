@@ -53,7 +53,7 @@
       position: relative; display: flex; align-items: center; justify-content: space-between;
       min-height: 48px; padding: 0 16px; color: var(--tint); text-decoration: none;
     }
-    .row + .row::before {
+    .row:not([hidden]) ~ .row:not([hidden])::before {
       content: ""; position: absolute; top: 0; left: 16px; right: 0; height: .5px; background: var(--separator);
     }
     .row:active { background: var(--pressed); }
@@ -80,9 +80,9 @@
     <p class="hint" id="hint" hidden></p>
 
     <div class="group" id="actions" hidden>
+      <a class="row" id="heldu" hidden><span id="heldu-t"></span><i class="chev"></i></a>
       <a class="row" id="google" rel="noopener"><span id="google-t"></span><i class="chev"></i></a>
       <a class="row" id="apple" rel="noopener" hidden><span id="apple-t"></span><i class="chev"></i></a>
-      <a class="row" id="heldu" hidden><span id="heldu-t"></span><i class="chev"></i></a>
     </div>
     <noscript><p class="hint">This page needs JavaScript to show the shared place.</p></noscript>
   </main>
