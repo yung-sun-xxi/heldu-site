@@ -46,8 +46,26 @@
     .bad h2 { margin: 8px 0 0; font-size: 28px; line-height: 1.2; font-weight: 700; }
     .hint { margin: 8px 0 0; font-size: 15px; color: var(--secondary); }
     .head { display: flex; align-items: center; gap: 14px; padding: 14px 16px; }
-    .tile { flex: none; width: 46px; height: 46px; border-radius: 11px; display: flex; align-items: center; justify-content: center; }
-    .tile svg { width: 26px; height: 26px; }
+    /* The app's own marks, round, at 46 pt: a stop's white pin with its sign (TransitStopPin),
+       a bike network's disc (BikeNetworkMark), a place's colored disc with a white glyph. */
+    .mark {
+      --d: 46px; --b: max(1px, calc(var(--d) / 30)); --inner: calc(var(--d) - 2 * var(--b));
+      position: relative; flex: none; width: var(--d); height: var(--d); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mark.stop, .mark.ambici { background: #FFFFFF; }
+    .mark.stop::after, .mark.ambici::after {
+      content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 var(--b) rgba(0, 0, 0, .2);
+    }
+    .mark.bicing { background: #D51922; box-shadow: inset 0 0 0 var(--b) #FFFFFF; }
+    .mark img { display: block; }
+    .mark .rhombus { width: var(--inner); height: calc(var(--inner) * .75); }
+    .mark .square { width: calc(var(--inner) / 1.41421356); height: calc(var(--inner) / 1.41421356); }
+    .mark .letter { width: calc(var(--d) * .58); height: calc(var(--d) * .58); }
+    .mark .wordmark { width: calc(var(--d) * .8497); height: calc(var(--d) * .8497); }
+    .disc { width: var(--inner); height: var(--inner); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .disc svg { width: calc(var(--d) / 2); height: calc(var(--d) / 2); }
+    .mark.place svg { width: calc(var(--d) * .54); height: calc(var(--d) * .54); }
     .head-text { flex: 1; min-width: 0; }
     h1 {
       margin: 0; font-size: 21px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere;
@@ -85,7 +103,7 @@
     </section>
 
     <section class="group head" id="head" hidden>
-      <div class="tile" id="tile"></div>
+      <div class="mark" id="mark"></div>
       <div class="head-text">
         <h1 id="title"></h1>
         <div class="sub" id="sub" hidden></div>
@@ -127,15 +145,12 @@
       }
     };
 
-    // Glyphs: our own simple drawings on a 24x24 grid, white on the tile. Constants only: no
+    // Glyphs: our own simple drawings on a 24x24 grid, white on the mark. Constants only: no
     // part of the link ever reaches this markup.
     function line(d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
     function solid(d) { return '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">' + d + '</svg>'; }
     var GLYPH = {
       pin: line('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
-      train: line('<rect x="5" y="3" width="14" height="14" rx="3.5"/><path d="M5 11h14M8 17l-2 4M16 17l2 4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>'),
-      bus: line('<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M6.5 17v3M17.5 17v3"/><circle cx="8.5" cy="14" r=".6"/><circle cx="15.5" cy="14" r=".6"/>'),
-      tram: line('<rect x="5" y="6" width="14" height="11" rx="3"/><path d="M5 11h14M12 6V3M8 3h8M8 21l1.5-4M16 21l-1.5-4"/>'),
       bike: line('<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l3-7h6l3 7M9 9H7M15 9l-1.5-3H16M9.5 16l2.5-7"/>'),
       food: line('<path d="M7 3v6a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.2.9-3.5 3.5-3.5 6.5 0 1.8 1.2 2.6 3.5 2.6"/>'),
       bag: line('<path d="M6 8h12l1 12H5z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
@@ -147,51 +162,57 @@
       bed: line('<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.7"/>'),
       plane: solid('<path d="M21 15l-8-4.5V5a1 1 0 0 0-2 0v5.5L3 15v2l8-2v4l-2 1.5V22l3-1 3 1v-1.5L13 19v-4l8 2z"/>'),
       parking: line('<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M9.5 17V7.5h3.2a3 3 0 0 1 0 6H9.5"/>'),
+      pinfill: solid('<path fill-rule="evenodd" d="M12 21.5s-6.5-6-6.5-11.5a6.5 6.5 0 0 1 13 0c0 5.5-6.5 11.5-6.5 11.5zM12 7.3a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4z"/>'),
+      // Look-alikes of SF Symbols bus.fill, cablecar.fill and train.side.front.car, drawn here.
+      busfill: solid('<path fill-rule="evenodd" d="M7 3h10a3 3 0 0 1 3 3v11a2 2 0 0 1-2 2v1.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V19H9v1.5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V19a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3zM6.5 6h11v5.5h-11zM8 14.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM16 14.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/>'),
+      cablecar: solid('<path d="M3 5l18 3.2M12 6.6V8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path fill-rule="evenodd" d="M7.5 8h9a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 17.5v-7A2.5 2.5 0 0 1 7.5 8zM7.3 10.5h3.4V14H7.3zM13.3 10.5h3.4V14h-3.4z"/>'),
+      trainfill: solid('<path d="M8 18.5l-2 3M16 18.5l2 3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path fill-rule="evenodd" d="M8.5 3h7A3.5 3.5 0 0 1 19 6.5v8a3.5 3.5 0 0 1-3.5 3.5h-7A3.5 3.5 0 0 1 5 14.5v-8A3.5 3.5 0 0 1 8.5 3zM7.5 6.2h9v4.6h-9zM8.7 13.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM15.3 13.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>'),
+      ball: line('<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/>'),
       building: line('<path d="M5 21V4h9v17M14 9h5v12M3 21h18M8 8h3M8 12h3M8 16h3"/>')
     };
 
-    // key: [glyph, tile color, en, es, ca]
+    // key: [glyph or "stop"/"bike" (drawn as the app draws them), place color, en, es, ca]
     var CATEGORY = {
-      metro: ["train", "#E2001A", "Metro station", "Estación de metro", "Estació de metro"],
-      bus: ["bus", "#1F6FB5", "Bus stop", "Parada de autobús", "Parada d'autobús"],
-      tram: ["tram", "#0E9A8F", "Tram stop", "Parada de tranvía", "Parada de tramvia"],
-      rodalies: ["train", "#EE8A00", "Rodalies station", "Estación de Rodalies", "Estació de Rodalies"],
-      fgc: ["train", "#5E8E2F", "FGC station", "Estación de FGC", "Estació de FGC"],
-      rail: ["train", "#5B6B8A", "Train station", "Estación de tren", "Estació de tren"],
-      funicular: ["train", "#8A6D4B", "Funicular station", "Estación de funicular", "Estació de funicular"],
-      bicing: ["bike", "#E2001A", "Bicing station", "Estación de Bicing", "Estació de Bicing"],
-      ambici: ["bike", "#2E8B57", "AMBici station", "Estación de AMBici", "Estació d'AMBici"],
-      restaurant: ["food", "#F28C28", "Restaurant", "Restaurante", "Restaurant"],
-      cafe: ["food", "#F28C28", "Café", "Cafetería", "Cafeteria"],
-      bar: ["food", "#F28C28", "Bar", "Bar", "Bar"],
-      bakery: ["food", "#F28C28", "Bakery", "Panadería", "Forn de pa"],
-      store: ["bag", "#D6457A", "Store", "Tienda", "Botiga"],
-      supermarket: ["bag", "#D6457A", "Supermarket", "Supermercado", "Supermercat"],
-      market: ["bag", "#D6457A", "Market", "Mercado", "Mercat"],
-      pharmacy: ["cross", "#2FA866", "Pharmacy", "Farmacia", "Farmàcia"],
-      hospital: ["cross", "#E5484D", "Hospital", "Hospital", "Hospital"],
-      school: ["book", "#3E7BD8", "School", "Colegio", "Escola"],
-      university: ["book", "#3E7BD8", "University", "Universidad", "Universitat"],
-      library: ["book", "#3E7BD8", "Library", "Biblioteca", "Biblioteca"],
-      museum: ["museum", "#8E6BBF", "Museum", "Museo", "Museu"],
-      gallery: ["museum", "#8E6BBF", "Art gallery", "Galería de arte", "Galeria d'art"],
-      landmark: ["museum", "#8E6BBF", "Landmark", "Monumento", "Monument"],
-      church: ["museum", "#8E6BBF", "Church", "Iglesia", "Església"],
-      theater: ["ticket", "#B14AB8", "Theater", "Teatro", "Teatre"],
-      cinema: ["ticket", "#B14AB8", "Movie theater", "Cine", "Cinema"],
-      music: ["ticket", "#B14AB8", "Music venue", "Sala de conciertos", "Sala de concerts"],
-      stadium: ["ticket", "#B14AB8", "Stadium", "Estadio", "Estadi"],
-      sports: ["ticket", "#B14AB8", "Sports facility", "Instalación deportiva", "Instal·lació esportiva"],
-      park: ["tree", "#3FA55B", "Park", "Parque", "Parc"],
-      beach: ["tree", "#3FA55B", "Beach", "Playa", "Platja"],
-      hotel: ["bed", "#7A6CCF", "Hotel", "Hotel", "Hotel"],
-      airport: ["plane", "#2F80C9", "Airport", "Aeropuerto", "Aeroport"],
-      station: ["building", "#7C8794", "Station", "Estación", "Estació"],
-      parking: ["parking", "#3868B8", "Parking", "Aparcamiento", "Aparcament"],
-      office: ["building", "#7C8794", "Office", "Oficina", "Oficina"]
+      metro: ["stop", "", "Metro station", "Estación de metro", "Estació de metro"],
+      bus: ["stop", "", "Bus stop", "Parada de autobús", "Parada d'autobús"],
+      tram: ["stop", "", "Tram stop", "Parada de tranvía", "Parada de tramvia"],
+      rodalies: ["stop", "", "Rodalies station", "Estación de Rodalies", "Estació de Rodalies"],
+      fgc: ["stop", "", "FGC station", "Estación de FGC", "Estació de FGC"],
+      rail: ["stop", "", "Train station", "Estación de tren", "Estació de tren"],
+      funicular: ["stop", "", "Funicular station", "Estación de funicular", "Estació de funicular"],
+      bicing: ["bike", "", "Bicing station", "Estación de Bicing", "Estació de Bicing"],
+      ambici: ["bike", "", "AMBici station", "Estación de AMBici", "Estació d'AMBici"],
+      restaurant: ["food", "#FF9500", "Restaurant", "Restaurante", "Restaurant"],
+      cafe: ["food", "#FF9500", "Café", "Cafetería", "Cafeteria"],
+      bar: ["food", "#FF9500", "Bar", "Bar", "Bar"],
+      bakery: ["food", "#FF9500", "Bakery", "Panadería", "Forn de pa"],
+      store: ["bag", "#FFB400", "Store", "Tienda", "Botiga"],
+      supermarket: ["bag", "#FFB400", "Supermarket", "Supermercado", "Supermercat"],
+      market: ["bag", "#FFB400", "Market", "Mercado", "Mercat"],
+      pharmacy: ["cross", "#FF3B30", "Pharmacy", "Farmacia", "Farmàcia"],
+      hospital: ["cross", "#FF3B30", "Hospital", "Hospital", "Hospital"],
+      school: ["book", "#A2845E", "School", "Colegio", "Escola"],
+      university: ["book", "#A2845E", "University", "Universidad", "Universitat"],
+      library: ["book", "#A2845E", "Library", "Biblioteca", "Biblioteca"],
+      museum: ["museum", "#AF52DE", "Museum", "Museo", "Museu"],
+      gallery: ["museum", "#AF52DE", "Art gallery", "Galería de arte", "Galeria d'art"],
+      landmark: ["museum", "#AF52DE", "Landmark", "Monumento", "Monument"],
+      church: ["museum", "#AF52DE", "Church", "Iglesia", "Església"],
+      theater: ["ticket", "#FF2D55", "Theater", "Teatro", "Teatre"],
+      cinema: ["ticket", "#FF2D55", "Movie theater", "Cine", "Cinema"],
+      music: ["ticket", "#FF2D55", "Music venue", "Sala de conciertos", "Sala de concerts"],
+      stadium: ["ball", "#34C759", "Stadium", "Estadio", "Estadi"],
+      sports: ["ball", "#34C759", "Sports facility", "Instalación deportiva", "Instal·lació esportiva"],
+      park: ["tree", "#34C759", "Park", "Parque", "Parc"],
+      beach: ["tree", "#34C759", "Beach", "Playa", "Platja"],
+      hotel: ["bed", "#5856D6", "Hotel", "Hotel", "Hotel"],
+      airport: ["plane", "#007AFF", "Airport", "Aeropuerto", "Aeroport"],
+      station: ["building", "#007AFF", "Station", "Estación", "Estació"],
+      parking: ["parking", "#007AFF", "Parking", "Aparcamiento", "Aparcament"],
+      office: ["building", "#8E8E93", "Office", "Oficina", "Oficina"]
     };
     var LANG_INDEX = { en: 2, es: 3, ca: 4 };
-    var PIN_COLOR = "#E5484D", GRAY = "#8E8E93";
+    var PIN_COLOR = "#FF3B30", GRAY = "#8E8E93";
 
     function pickLanguage() {
       var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
@@ -260,14 +281,52 @@
 
     function $(id) { return document.getElementById(id); }
 
+    // A stop's sign as the app draws it (TransitSign.drawing): the metro's rhombus, a square mark
+    // for Rodalies, FGC and TRAM, a white glyph on a disc of the mode's color for the rest.
+    var STOP_SIGN = {
+      metro: ["rhombus", "signs/heldu-metro.svg"],
+      rodalies: ["square", "signs/rodalies-mark.svg"],
+      fgc: ["square", "signs/fgc-logo-2019.svg"],
+      tram: ["square", "signs/tram-mark.svg"],
+      bus: ["disc", "busfill", "#4D5966"],
+      funicular: ["disc", "cablecar", "#8C5A3D"],
+      rail: ["disc", "trainfill", "#4D5966"],
+      unknown: ["disc", "pinfill", "#4D5966"]
+    };
+
+    // The header's round mark. Only constants reach this markup: no part of the link does.
+    function markHTML(place, cat) {
+      var key = place.category;
+      if (key === "bicing") {
+        return ["mark bicing", '<img class="letter" src="signs/bicing-b.svg" alt="">', ""];
+      }
+      if (key === "ambici") {
+        return ["mark ambici", '<img class="wordmark" src="signs/ambici-logo.svg" alt="">', ""];
+      }
+      if (cat && cat[0] === "stop" || (!cat && place.kind.indexOf("stop:") === 0)) {
+        var sign = STOP_SIGN[key] || STOP_SIGN.unknown;
+        var inner = sign[0] === "disc"
+          ? '<div class="disc" style="background:' + sign[2] + '">' + GLYPH[sign[1]] + "</div>"
+          : '<img class="' + sign[0] + '" src="' + sign[1] + '" alt="">';
+        return ["mark stop", inner, ""];
+      }
+      if (!cat && place.kind.indexOf("bike:") === 0) {
+        return ["mark place", GLYPH.bike, "#4D5966"];
+      }
+      if (cat) return ["mark place", GLYPH[cat[0]], cat[1]];
+      return ["mark place", GLYPH.pinfill, PIN_COLOR];
+    }
+
     function renderHeader(place, lang, t) {
       var cat = place.category ? CATEGORY[place.category] : null;
       var label = cat ? cat[LANG_INDEX[lang]] : (place.kind === "pt" ? t.pt : "");
       var named = place.name !== "";
 
-      var tile = $("tile");
-      tile.style.background = cat ? cat[1] : PIN_COLOR;
-      tile.innerHTML = GLYPH[cat ? cat[0] : "pin"]; // a constant from GLYPH, never link text
+      var mark = markHTML(place, cat);
+      var tile = $("mark");
+      tile.className = mark[0];
+      tile.style.background = mark[2];
+      tile.innerHTML = mark[1]; // constants from this file, never link text
 
       // No name: the category label is the title (a rider or a bare point has "Shared location").
       $("title").textContent = named ? place.name : (cat ? label : t.loc);
