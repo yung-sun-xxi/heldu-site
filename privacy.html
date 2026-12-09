@@ -11,7 +11,7 @@
     <section class="card">
       <div class="eyebrow">Privacy</div>
       <h1>Heldu Privacy Policy</h1>
-      <p class="muted">Effective date: December 6, 2026</p>
+      <p class="muted">Effective date: December 9, 2026</p>
 
       <p>Heldu has no accounts, no ads and no analytics or tracking tools. The only thing it collects is feedback you choose to send, described below, and it does not sell or share any data.</p>
 
@@ -20,19 +20,19 @@
 
       <h2>What leaves your phone</h2>
       <ul>
-        <li><strong>Route planning and timetables.</strong> The app sends the start and destination of a route, and the stops you open, to the Heldu server, which answers from public timetable data. The server keeps no log of requests, so it holds no history of your trips.</li>
-        <li><strong>Weather and air quality.</strong> For the weather badge on the map, the app sends the point at the center of the map to the Heldu server. The server rounds it to a grid cell about 5 km across and asks Open-Meteo for that cell's weather, so Open-Meteo never sees your point. The air quality level comes from the European Environment Agency's public measurements, which the server downloads on its own; nothing about you is sent to the agency. The server keeps no log of these requests either.</li>
+        <li><strong>Route planning and timetables.</strong> The app sends the start and destination of a route, the stops you open and the area of the map you are looking at (to show its stops) to the Heldu server, which answers from public timetable data. When you search for a street, a region or a comarca, the app also sends its name and position, so the server can send back its outline for the map. The server keeps no log of requests, so it holds no history of your trips.</li>
+        <li><strong>Weather and air quality.</strong> For the weather badge on the map, the app rounds the point at the center of the map to the center of a grid cell about 5 km across, and sends only that to the Heldu server, never the point itself. The server asks Open-Meteo for that cell's weather, so Open-Meteo never sees your point. The air quality level comes from the European Environment Agency's public measurements, which the server downloads on its own; nothing about you is sent to the agency. The server keeps no log of these requests either.</li>
         <li><strong>App check.</strong> So that only the real Heldu app can use the Heldu server, the app proves itself with Apple's App Attest. The server keeps the public key of that check and a counter, so it can recognize the same copy of the app later. The key is made for this purpose only, says nothing about who you are, and is not linked to any request, place or trip.</li>
         <li><strong>Live bus and metro arrivals.</strong> The app asks the Heldu server for the TMB stop you look at, and the server asks TMB in its own name, so TMB never sees your IP address. The server keeps no log of these requests.</li>
-        <li><strong>Bicing and AMBici stations.</strong> The app asks Bicing's and AMBici's public services directly for their stations. Like any internet request, these reach those services with your IP address, under their own policies.</li>
-        <li><strong>Map and place search.</strong> The map and its search are Apple Maps, under Apple's own privacy policy.</li>
+        <li><strong>Bicing and AMBici stations.</strong> The app asks Bicing's and AMBici's public station feeds directly (AMBici's is hosted by nextbike). Like any internet request, these reach those services with your IP address, under their own policies.</li>
+        <li><strong>Map, place search and car directions.</strong> The map, its search, place cards, the address of a spot you press and car directions are Apple Maps, under Apple's own privacy policy.</li>
       </ul>
 
       <h2>Feedback</h2>
       <p>Feedback is sent only when you write it and tap Send, in the form that "Send feedback" in Settings, or shaking the phone, opens. It contains:</p>
       <ul>
         <li>the text you write;</li>
-        <li>the app's version and build, the iOS version and the iPhone model;</li>
+        <li>the app's version and build, the commit it was built from, the iOS version and the iPhone model;</li>
         <li>the app log, if "Attach the app log" is on, as it is unless you turn it off. The log records technical events: what the app did and when, how long requests took, whether they worked and which errors came up. It does not record your location, the places you search for or open, or your routes.</li>
       </ul>
       <p>The app sends it to the Heldu server, which passes it to a Telegram chat that only the developer reads and then deletes it from the server. Telegram stores the message under its own privacy policy. Feedback carries no name, account or device identifier, so it is not linked to you, except by what you write in it yourself. To have a message you sent deleted, write to <a href="mailto:feedback@heldu.app"><code>feedback@heldu.app</code></a> and say roughly when you sent it.</p>
