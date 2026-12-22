@@ -166,6 +166,24 @@ h3 { font-size: var(--t-h3); line-height: 1.3; }
 .f-stops { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
 .pair { display: flex; gap: 20px; } .f-stops .pair { padding-bottom: 44px; }
 .feature .pair .phone { --w: calc(50% - 10px); } .f-stops .phone + .phone { top: 44px; }
+/* The picked row is marked on the list, its way is on the map beside it. A row
+   and the arrows both pick. Rows are placed in percent of the list's picture:
+   a new list-light.jpg needs new --t (top) and --h (height) in the page. */
+.f-stops .pair { gap: 32px; } .feature.f-stops .pair .phone { --w: calc(50% - 16px); }
+.picks { position: absolute; inset: var(--case); border-radius: var(--screen-r); overflow: hidden; }
+.picks i, .picks button { position: absolute; left: 2.5%; right: 2.5%; top: var(--t); height: var(--h); border-radius: 12px; }
+.picks i { background: rgba(0, 136, 255, .16); box-shadow: inset 0 0 0 2px #0088ff; mix-blend-mode: multiply; transition: top .28s ease, height .28s ease; }
+.picks button { width: 95%; padding: 0; border: 0; background: none; cursor: pointer; }
+.picks button:hover { background: rgba(0, 136, 255, .07); }
+.picks button:focus-visible, .step:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.deck { display: grid; }
+.deck img { grid-area: 1 / 1; width: 100%; border-radius: var(--screen-r); opacity: 0; transition: opacity .28s ease; }
+.deck img.on, .pair:not(.ready) .deck img:first-child { opacity: 1; }
+.step { position: absolute; top: 50%; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--on-accent); box-shadow: 0 6px 20px rgba(0, 0, 0, .45); cursor: pointer; }
+.step:hover { background: var(--accent); }
+.step svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.step.prev { left: -22px; } .step.next { right: -22px; }
+.pair:not(.ready) .step, .pair:not(.ready) .picks { display: none; }
 .feature h3 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
 .feature p { margin-top: 14px; max-width: 380px; color: var(--muted); font-size: var(--t-lede); }
 .f-map { --glow: rgba(9, 91, 175, .55); } .f-live { --glow: rgba(215, 56, 23, .38); }
@@ -294,7 +312,11 @@ footer .links { display: flex; gap: 22px; } footer a:hover { color: var(--text);
 }
 @media (max-width: 560px) {
   .pair { gap: 10px; } .f-stops .pair { padding-bottom: 28px; } .feature .pair .phone { --w: calc(50% - 5px); --case: 4px; --screen-r: 17px; } .f-stops .phone + .phone { top: 28px; }
+  /* Too narrow for arrows beside the map: they go under it. */
+  .f-stops .pair { gap: 10px; padding-bottom: 88px; } .feature.f-stops .pair .phone { --w: calc(50% - 5px); }
+  .picks i, .picks button { border-radius: 7px; } .picks i { box-shadow: inset 0 0 0 1.5px #0088ff; }
+  .step { top: calc(100% + 12px); margin: 0; } .step.prev { left: calc(50% - 52px); } .step.next { right: calc(50% - 52px); }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .picks i, .deck img { transition: none; } }
 
 .hero .cols .stage .soon { margin-top: 18px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); color: var(--text); font: var(--t-small)/1.4 var(--mono); position: relative; }
