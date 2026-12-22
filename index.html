@@ -11,22 +11,26 @@
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
+  <svg class="defs" aria-hidden="true"><defs>
+    <symbol id="yes" viewBox="0 0 24 24"><path d="m4 12.5 5.5 5.5L20 6.5"/></symbol>
+    <symbol id="no" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+  </defs></svg>
   <svg id="route" aria-hidden="true"></svg>
 
   <header class="hero">
     <div class="wrap">
       <nav>
         <a class="name" href="#top"><img src="assets/icon.png" alt="">Heldu</a>
-        <div class="links"><a class="opt" href="#features">Features</a><a href="#privacy">Privacy</a><a class="opt" href="#google">Google Maps</a><a href="#contact">Contact</a></div>
+        <div class="links"><a class="opt" href="#features">Features</a><a href="#privacy">Privacy</a><a class="opt" href="#compare">Comparison</a><a href="#contact">Contact</a></div>
       </nav>
       <div class="cols" id="top">
         <div>
-          <div class="pills"><span class="pill main">No account</span><span class="pill">No ads</span><span class="pill">No tracking</span><span class="pill">iPhone and Apple Watch</span></div>
+          <div class="pills"><span class="pill">No account</span><span class="pill">No ads</span><span class="pill">No tracking</span><span class="pill">iPhone and Apple Watch</span></div>
           <h1>Metro, bus, tram, train and Bicing <span class="on">in&nbsp;one route</span></h1>
           <p>Built on what is happening right now.</p>
           <a class="btn" id="cta" href="https://apps.apple.com/app/id6828859878"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.040-2.040.027-3.910 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.090 1.013 1.454 2.208 3.090 3.792 3.039 1.520-.065 2.090-.987 3.935-.987 1.831 0 2.350.987 3.960.948 1.637-.026 2.676-1.480 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.220-4.857-.026-3.040 2.480-4.494 2.597-4.559-1.429-2.090-3.623-2.324-4.390-2.376-2-.156-3.675 1.090-4.610 1.090zM15.530 3.830c.843-1.012 1.400-2.427 1.245-3.830-1.207.052-2.662.805-3.532 1.818-.780.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Download on the App Store</a>
         </div>
-        <div class="stage"><div class="phone" id="phone"><img src="assets/nav.jpg" alt="Navigation in Heldu: a Bicing route along Avinguda Diagonal, turning left onto Gran Via, over a 3D satellite map"></div><p class="soon">Coming soon: bike navigation</p></div>
+        <div class="stage"><div class="phone" id="phone"><img src="assets/nav.jpg" width="804" height="1748" alt="Navigation in Heldu: a Bicing route along Avinguda Diagonal, turning left onto Gran Via, over a 3D satellite map"></div><p class="soon">Coming soon: bike navigation</p></div>
       </div>
     </div>
   </header>
@@ -36,38 +40,72 @@
       <div class="label" data-stop>Features</div>
       <h2>What it does</h2>
       <p class="lede">Everything you need to get there, on one screen.</p>
+      <div class="features">
+        <article class="feature f-map">
+          <div class="txt"><h3>The whole network on one map</h3><p>Metro, buses, tram, Rodalies, FGC, Bicing, AMBici.</p></div>
+          <div class="phone"><img src="assets/map-dark.jpg" width="660" height="1435" loading="lazy" alt="Map of Barcelona with stops and stations"></div>
+        </article>
+        <article class="feature f-live">
+          <div class="txt"><h3>Live data</h3><p>Departures, bikes and free docks as they are now, not as scheduled.</p></div>
+          <div class="phone"><img src="assets/station-dark.jpg" width="660" height="1435" loading="lazy" alt="A Bicing station: bikes and free docks"></div>
+        </article>
+        <article class="feature f-stops">
+          <div class="txt"><h3>Routes with stops</h3><p>Up to three stops on the way. Add another during the trip.</p></div>
+          <div class="phone"><img src="assets/stops-dark.jpg" width="660" height="1435" loading="lazy" alt="A route with a stop on the way"></div>
+        </article>
+        <article class="feature f-car">
+          <div class="txt"><h3>Car navigation</h3><p>Voice prompts and traffic.</p></div>
+          <div class="phone"><img src="assets/scene-car.jpg" width="804" height="1748" loading="lazy" alt="Car navigation over a 3D satellite map: keep left for Ronda de Dalt in 150 meters"></div>
+        </article>
+      </div>
       <div class="cards">
-        <div class="card"><div class="txt"><h3>The whole network on one map</h3><p>Metro, buses, tram, Rodalies, FGC, Bicing, AMBici.</p></div><div class="shot"><img src="assets/map-dark.jpg" alt="Map of Barcelona with stops and stations" style="--y:58%"></div></div>
-        <div class="card"><div class="txt"><h3>Live data</h3><p>Departures, bikes and free docks as they are now, not as scheduled.</p></div><div class="shot"><img src="assets/station-dark.jpg" alt="A Bicing station: bikes and free docks" style="--y:100%"></div></div>
-        <div class="card"><div class="txt"><h3>Routes with stops</h3><p>Up to three stops on the way. Add another during the trip.</p></div><div class="shot"><img src="assets/stops-dark.jpg" alt="A route with a stop on the way" style="--y:100%"></div></div>
-        <div class="card"><div class="txt"><h3>Car navigation</h3><p>Voice prompts and traffic.</p></div><div class="shot"><img src="assets/car-dark.jpg" alt="Car navigation: a turn in 450 meters" style="--y:0%"></div></div>
-        <div class="card plain"><div class="txt"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.2"/><path d="M7.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/><path d="m13.5 2.3 3 2.7-3 2.7"/></svg><h3>Live trip</h3><p>Sees that you boarded, got off early or missed your stop, and updates the route by itself.</p></div></div>
-        <div class="card plain"><div class="txt"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="11" height="19" rx="2.6"/><path d="M7 5.5h3M6 11h5M6 14.5h3.5"/><rect x="16.5" y="9" width="5.5" height="6.5" rx="1.6"/><path d="M17.7 9V6.5h3V9M17.7 15.5V18h3v-2.500"/></svg><h3>Step by step</h3><p>Lock Screen, Dynamic Island, Apple Watch. Your phone can stay in your pocket.</p></div></div>
-        <div class="card plain"><div class="txt"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 9 8l4 6 3-4 6 9z"/><path d="M9 8V4l3 1.2L9 6.4"/></svg><h3>Hills count</h3><p>Walking and cycling times include the climbs.</p></div></div>
-        <div class="card plain"><div class="txt"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9a9 6.500 0 0 1 18 0v12"/><path d="M7 21v-3h3.300v-3h3.400v-3H17"/></svg><h3>Metro entrances</h3><p>Takes you to the nearest entrance, not to the middle of the block.</p></div></div>
+        <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.2"/><path d="M7.2 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/><path d="m13.5 2.3 3 2.7-3 2.7"/></svg><h3>Live trip</h3><p>Sees that you boarded, got off early or missed your stop, and updates the route by itself.</p></div>
+        <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="11" height="19" rx="2.6"/><path d="M7 5.5h3M6 11h5M6 14.5h3.5"/><rect x="16.5" y="9" width="5.5" height="6.5" rx="1.6"/><path d="M17.7 9V6.5h3V9M17.7 15.5V18h3v-2.500"/></svg><h3>Step by step</h3><p>Lock Screen, Dynamic Island, Apple Watch. Your phone can stay in your pocket.</p></div>
+        <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19 9 8l4 6 3-4 6 9z"/><path d="M9 8V4l3 1.2L9 6.4"/></svg><h3>Hills count</h3><p>Walking and cycling times include the climbs.</p></div>
+        <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9a9 6.500 0 0 1 18 0v12"/><path d="M7 21v-3h3.300v-3h3.400v-3H17"/></svg><h3>Metro entrances</h3><p>Takes you to the nearest entrance, not to the middle of the block.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="cases">
+  <section id="cases" class="ground blue">
     <div class="wrap railed">
       <div class="label" data-stop>On the way</div>
       <h2>When something goes wrong</h2>
-      <p class="lede">Heldu notices and adjusts the route.</p>
+      <p class="lede">Heldu notices and tells you in time.</p>
+      <div class="scenes">
+        <article class="scene ">
+          <div class="txt"><h3>The station ran out of bikes</h3><p>Warns you and offers one nearby that has them.</p></div>
+          <div class="phone"><img src="assets/scene-walk.jpg" width="804" height="1748" loading="lazy" alt="Walking to a Bicing station through the Arc de Triomf"><div class="note"><div class="card-note"><img src="assets/icon.png" alt="" width="38" height="38"><div><b>PG. LLUIS COMPANYS, 18 has no bikes</b><p>Go to C/ NÀPOLS, 82, 8 bikes</p></div><span class="ago">now</span></div></div></div>
+        </article>
+        <article class="scene ">
+          <div class="txt"><h3>No free dock at your destination</h3><p>Tells you in advance and offers a station nearby.</p></div>
+          <div class="phone"><img src="assets/scene-bike.jpg" width="804" height="1748" loading="lazy" alt="Riding a Bicing bike down Rambla del Poblenou toward the sea"><div class="note"><div class="card-note"><img src="assets/icon.png" alt="" width="38" height="38"><div><b>C/ DEL DOCTOR TRUETA, 222 has no free docks</b><p>Tap to see nearby stations with a free dock.</p></div><span class="ago">now</span></div></div></div>
+        </article>
+        <article class="scene locked">
+          <div class="txt"><h3>You took the wrong bus</h3><p>Notices and asks where to go next.</p></div>
+          <div class="phone"><div class="lock">
+            <svg class="paper" viewBox="0 0 402 874" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-40 640C60 560 120 700 220 610S360 470 460 540"/><path d="M-40 720C60 640 120 780 220 690S360 550 460 620"/><path d="M-40 800C60 720 120 860 220 770S360 630 460 700"/></svg>
+            <span class="island"></span><span class="day">Tuesday, December 22</span><span class="clock">9:41</span>
+          </div><div class="note"><div class="card-note"><img src="assets/icon.png" alt="" width="38" height="38"><div><b>Are you on the V15?</b></div><span class="ago">now</span></div><div class="acts"><span>Yes</span><span>I’m on another ride</span><span>I’m on the street</span><span class="end">End trip</span></div></div></div>
+        </article>
+        <article class="scene locked">
+          <div class="txt"><h3>Your ride is running late</h3><p>Your arrival time moves with it.</p></div>
+          <div class="phone"><div class="lock">
+            <svg class="paper" viewBox="0 0 402 874" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-40 640C60 560 120 700 220 610S360 470 460 540"/><path d="M-40 720C60 640 120 780 220 690S360 550 460 620"/><path d="M-40 800C60 720 120 860 220 770S360 630 460 700"/></svg>
+            <span class="island"></span><span class="day">Tuesday, December 22</span><span class="clock">9:41</span>
+            <div class="live"><span class="badge" style="background:#7b4fa3">D20</span><div><b>Board D20 at 09:52</b><p>Les Drassanes</p></div></div>
+          </div><div class="note"><div class="card-note"><img src="assets/icon.png" alt="" width="38" height="38"><div><b>Arrival 10:24, 8 min later</b><p>D20 is 8 min late</p></div><span class="ago">now</span></div></div></div>
+        </article>
+      </div>
       <div class="cases">
-        <div class="case"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="16" r="3.700"/><circle cx="18.500" cy="16" r="3.700"/><path d="M5.500 16 9 8.500h6.500L18.500 16M9 8.500l3.500 7.500 3-7.500M7.500 8.500h3M15.500 8.500 15 6h2.500"/></svg><div><p class="when">The station ran out of bikes</p><p class="then">Warns you and offers one nearby that has them.</p></div></div>
-        <div class="case"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M4 21h16"/><path d="m9.500 8.500 5 5M14.500 8.500l-5 5"/></svg><div><p class="when">No free dock at your destination</p><p class="then">Tells you in advance and offers a station nearby.</p></div></div>
-        <div class="case"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.500" width="16" height="14.500" rx="2.500"/><path d="M4 12h16M7 18v2.500M17 18v2.500M7.500 15h.01M16.500 15h.01"/></svg><div><p class="when">The bus left without you</p><p class="then">Replans the route for the next one.</p></div></div>
-        <div class="case"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l3.800 2.300"/></svg><div><p class="when">Your ride is running late</p><p class="then">Your arrival time moves with it.</p></div></div>
         <div class="case"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V3M5 4h10v6H5"/><path d="M12 17h9M18 14l3 3-3 3"/></svg><div><p class="when">You got off at the wrong stop</p><p class="then">Quietly replans from where you are.</p></div></div>
         <div class="case"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s6.800-5.900 6.800-11.500a6.800 6.800 0 0 0-13.600 0c0 5.600 6.800 11.500 6.800 11.500z"/><circle cx="12" cy="10" r="2.300"/><path d="M3.500 3.500l17 17"/></svg><div><p class="when">You are in the metro and GPS is gone</p><p class="then">Follows the clock and knows where you get off.</p></div></div>
-        <div class="case"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14C12 9 5 11 5 4M12 14c0-5 7-3 7-10"/><path d="m2.500 6.500 2.500-3 2.500 3"/><path d="m17 2.500 4 4M21 2.500l-4 4"/></svg><div><p class="when">You took the wrong bus</p><p class="then">Notices and asks where to go next.</p></div></div>
         <div class="case"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V4.500A1.500 1.500 0 0 1 7.500 3h9A1.500 1.500 0 0 1 18 4.500V21"/><path d="M14.500 12v1.500"/><path d="M9 7.500h6"/></svg><div><p class="when">The place will be closed when you arrive</p><p class="then">Warns you while you can still change your mind.</p></div></div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="privacy">
+  <section class="band ground red" id="privacy">
     <div class="wrap railed">
       <div class="label" data-stop>Privacy</div>
       <div class="cols">
@@ -81,23 +119,40 @@
         <div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500 7 21h10l1-14.500M10 10.500v6.500M14 10.500v6.500"/></svg><div><h3>One button erases it all</h3><p>From your phone and from iCloud.</p></div></div>
         </div>
       </div>
+        <div class="trackers">
+          <h3>Others do track you</h3>
+          <a class="tracker" href="https://michigan.gov/ag/news/press-releases/2022/11/14/40-attorneys-general-announce-historic-google-settlement-over-location-tracking-practices"><b>Google</b><p>Paid $391.5 million in 2022 to settle claims by 40 US states over location tracking.</p><span>Learn more</span></a>
+          <a class="tracker" href="https://themarkup.org/show-your-work/2022/04/28/how-we-built-a-meta-pixel-inspector"><b>Meta</b><p>Its pixel collects data about visitors to other companies’ sites, with or without a Facebook account.</p><span>Learn more</span></a>
+          <a class="tracker" href="https://surfshark.com/research/chart/navigation-apps"><b>Map apps</b><p>By their App Store labels, Google Maps may collect 24 of 35 types of data, Apple Maps 11.</p><span>Learn more</span></a>
+        </div>
     </div>
   </section>
 
-  <section id="google">
+  <section id="compare">
     <div class="wrap railed">
       <div class="label" data-stop>Comparison</div>
-      <h2>Why it beats Google Maps</h2>
-      <p class="lede">On the same route, at the same time.</p>
+      <h2>An honest comparison</h2>
+      <p class="lede">With Google Maps and Apple Maps. Our weak spots come first.</p>
       <div class="table">
         <table>
-          <thead><tr><th>What</th><th class="c us">Heldu</th><th class="c">Google</th></tr></thead>
+          <thead><tr><th>What</th><th class="c us">Heldu</th><th class="c">Google</th><th class="c">Apple</th></tr></thead>
           <tbody>
-        <tr><td>Stops on the way by public transit</td><td class="c"><svg class="ico" viewBox="0 0 24 24" role="img" aria-label="yes"><path d="m4 12.500 5.500 5.500L20 6.500"/></svg></td><td class="c"><svg class="ico no" viewBox="0 0 24 24" role="img" aria-label="no"><path d="M6 12h12"/></svg></td></tr>
-        <tr><td>No advertising profile</td><td class="c"><svg class="ico" viewBox="0 0 24 24" role="img" aria-label="yes"><path d="m4 12.500 5.500 5.500L20 6.500"/></svg></td><td class="c"><svg class="ico no" viewBox="0 0 24 24" role="img" aria-label="no"><path d="M6 12h12"/></svg></td></tr>
+          <tr class="group"><th colspan="4" scope="rowgroup">Where they are ahead</th></tr>
+          <tr><td>Shops, cafes and other places</td><td class="c">Fewer</td><td class="c">Most</td><td class="c">Fewer</td></tr>
+          <tr><td>Reviews and photos in the app</td><td class="c"><svg class="ico no" role="img" aria-label="no"><use href="#no"/></svg></td><td class="c"><svg class="ico" role="img" aria-label="yes"><use href="#yes"/></svg></td><td class="c"><svg class="ico" role="img" aria-label="yes"><use href="#yes"/></svg></td></tr>
+          <tr><td>City buses outside Barcelona, like Girona’s</td><td class="c"><svg class="ico no" role="img" aria-label="no"><use href="#no"/></svg></td><td class="c"><svg class="ico" role="img" aria-label="yes"><use href="#yes"/></svg></td><td class="c"><svg class="ico" role="img" aria-label="yes"><use href="#yes"/></svg></td></tr>
+          <tr><td>High-speed trains, like Barcelona to Madrid</td><td class="c"><svg class="ico no" role="img" aria-label="no"><use href="#no"/></svg></td><td class="c"><svg class="ico" role="img" aria-label="yes"><use href="#yes"/></svg></td><td class="c"><svg class="ico" role="img" aria-label="yes"><use href="#yes"/></svg></td></tr>
+          <tr><td>Trips abroad, like Barcelona to Toulouse</td><td class="c"><svg class="ico no" role="img" aria-label="no"><use href="#no"/></svg></td><td class="c"><svg class="ico" role="img" aria-label="yes"><use href="#yes"/></svg></td><td class="c"><svg class="ico" role="img" aria-label="yes"><use href="#yes"/></svg></td></tr>
+          <tr class="group"><th colspan="4" scope="rowgroup">Where Heldu is ahead</th></tr>
+          <tr><td>Stops on the way by public transit</td><td class="c"><svg class="ico" role="img" aria-label="yes"><use href="#yes"/></svg></td><td class="c"><svg class="ico no" role="img" aria-label="no"><use href="#no"/></svg></td><td class="c"><svg class="ico no" role="img" aria-label="no"><use href="#no"/></svg></td></tr>
+          <tr><td>No ads</td><td class="c"><svg class="ico" role="img" aria-label="yes"><use href="#yes"/></svg></td><td class="c"><svg class="ico no" role="img" aria-label="no"><use href="#no"/></svg></td><td class="c"><span>Ads in the US and Canada</span></td></tr>
           </tbody>
         </table>
       </div>
+      <a class="ideas" href="mailto:feedback@heldu.app?subject=Idea%20for%20Heldu">
+        <div><h3>Missing something? Tell me.</h3><p>Heldu isn’t open source, but it is open to ideas. Suggestions and bug reports are welcome, and I read every one.</p></div>
+        <span class="go">Send an idea</span>
+      </a>
     </div>
   </section>
 
@@ -131,34 +186,24 @@
 
 <script>
 {
-  // The route line: in from the right edge, a wave behind the phone as in the
-  // app icon, under the button, then down the rail through every [data-stop].
+  // The route line: out from under the phone, then down the rail through every [data-stop].
   const svg = document.getElementById('route'), $ = q => document.querySelector(q);
   const draw = () => {
     const top = document.body.getBoundingClientRect().top, W = document.documentElement.clientWidth;
     const box = e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top - top, b: r.bottom - top, w: r.width, h: r.height }; };
-    const hero = box($('.hero')), stage = box($('.stage')), label = box($('[data-stop]')), end = box($('[data-end]'));
+    const hero = box($('.hero')), label = box($('[data-stop]')), end = box($('[data-end]'));
     const rail = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rail'));
-    const x = label.l - rail * .62, mid = (stage.t + stage.b) / 2, a = stage.h * .13;
-    const low = hero.b - (W > 760 ? 56 : 34), r = 40;
-    const inX = stage.l - (W > 760 ? 0 : 4);
-    // Wave across the stage: up at the right bar, down at the left one.
-    let d = `M${W + 30} ${mid - a * 1.2} C${stage.r - stage.w * .02} ${mid - a * 1.6} ${stage.r - stage.w * .16} ${mid + a} ${(stage.l + stage.r) / 2} ${mid}`
-          + ` S${stage.l + stage.w * .16} ${mid - a * 1.4} ${inX} ${mid + a * .6}`;
-    const wave = d;
-    // A wide page has room beside the phone: down, then left under the button.
-    // A phone does not: straight from the wave into the rail.
-    d += W > 760
-      ? ` C${inX - stage.w * .1} ${mid + a * 2} ${inX + 10} ${low} ${inX - 90} ${low} H${x + r} Q${x} ${low} ${x} ${low + r}`
-      : ` S${x} ${stage.b - stage.h * .2} ${x} ${stage.b}`;
+    const x = label.l - rail * .62, r = 40;
+    const low = hero.b - (W > 760 ? 56 : 34);
+    const phone = box($('#phone')), from = (phone.l + phone.r) / 2;
+    // Out from under the phone, down, left under the button and into the rail.
+    let d = `M${from} ${phone.b - 40} V${low - r} Q${from} ${low} ${from - r} ${low} H${x + r} Q${x} ${low} ${x} ${low + r}`;
     d += ` V${end.t + end.h / 2}`;
     const stops = [...document.querySelectorAll('[data-stop]')].map(e => { const b = box(e); return b.t + b.h / 2; });
     const R = W > 760 ? 11 : 7;
     svg.setAttribute('height', document.body.offsetHeight);
     svg.style.height = document.body.offsetHeight + 'px';
-    const bw = stage.w * .17, bh = stage.h * .9, by = stage.t + stage.h * .05;
-    svg.innerHTML = [stage.l + stage.w * .04, stage.r - stage.w * .04 - bw].map(bx => `<rect class="bar" x="${bx}" y="${by}" width="${bw}" height="${bh}"/>`).join('')
-      + `<path class="halo" d="${wave}"/><path class="way" d="${d}"/>`
+    svg.innerHTML = `<path class="way" d="${d}"/>`
       + stops.map(y => `<circle cx="${x}" cy="${y}" r="${R}"/>`).join('') + `<circle cx="${x}" cy="${end.t + end.h / 2}" r="${R * 1.4}"/>`;
   };
   const ro = new ResizeObserver(draw);
