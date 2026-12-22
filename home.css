@@ -8,7 +8,9 @@
      --on-accent. The page is dark only.
      - .ground gives a section a color of its own, from the icon: .blue for what
        happens on the way, .red for privacy, and red is for privacy only.
-   - Screenshots are always whole: a .phone shows the full picture, never a crop.
+       No yellow on red: it reads badly.
+   - Screenshots are in the app's light theme and whole: a .phone shows the full
+     picture. The one exception is .cut, the map's, cut at the panel's top edge.
    - Type: --mono for short labels, table heads and buttons; --sans for the rest.
      Sizes come from the --t-* scale only.
    - Space: --gap between cards, --pad inside them, --section above and below
@@ -109,6 +111,14 @@ h1 .on { color: var(--field-accent); }
 .btn svg { width: 18px; height: 18px; fill: currentColor; margin-top: -3px; }
 .btn:hover { filter: brightness(1.12); }
 .hero .btn { margin-top: 32px; }
+/* The transport signs as the map's pins draw them, about as high as a .pill.
+   The city bus has TMB's "B" here only; the app draws a bus. */
+.signs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+.signs li { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; }
+.signs img { width: 18px; height: 18px; }
+.signs .metro img { width: 24px; height: 18px; } .signs .ambici img { width: 28px; height: 28px; }
+.signs .bus, .signs .bicing { background: #d5192a; color: #fff; }
+.signs .bus { font: 800 20px/1 var(--sans); } .signs .bicing img { width: 21px; height: 21px; }
 
 .stage { position: relative; display: grid; place-items: center; container-type: inline-size; }
 /* The screen's corner is an iPhone's, 55 pt of its 402 pt width, and the case
@@ -140,19 +150,41 @@ h3 { font-size: var(--t-h3); line-height: 1.3; }
 .feature:nth-child(even) { background: radial-gradient(90% 90% at 22% 50%, var(--glow), transparent 70%), var(--panel); }
 .feature:nth-child(even) .phone { order: -1; }
 .feature .phone { --w: 290px; justify-self: center; }
+/* The map: the phone runs out of the card's bottom, cut at the panel's top edge. */
+.f-map { padding-bottom: 0; }
+.phone.cut { padding-bottom: 0; border-radius: calc(var(--screen-r) + var(--case)) calc(var(--screen-r) + var(--case)) 0 0; align-self: end; }
+.phone.cut > img { aspect-ratio: 804 / 1452; object-fit: cover; object-position: top; border-radius: var(--screen-r) var(--screen-r) 0 0; }
+/* Three whole screens in a row; on a phone the row scrolls sideways. */
+.f-live { grid-template-columns: minmax(0, 1fr); }
+.feature.f-live p { max-width: none; }
+.row { display: flex; justify-content: space-around; gap: 24px; }
+.feature .row .phone { --w: min(30%, 232px); flex: none; order: 0; }
+.row .phone, .pair .phone { --screen-r: 34px; }
+/* The list and one of its ways, the second lower. */
+.f-stops { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.pair { display: flex; gap: 20px; padding-bottom: 44px; }
+.feature .pair .phone { --w: calc(50% - 10px); } .pair .phone + .phone { top: 44px; }
 .feature h3 { font-size: clamp(26px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -.025em; text-wrap: balance; }
 .feature p { margin-top: 14px; max-width: 380px; color: var(--muted); font-size: var(--t-lede); }
 .f-map { --glow: rgba(9, 91, 175, .55); } .f-live { --glow: rgba(215, 56, 23, .38); }
 .f-stops { --glow: rgba(24, 140, 110, .42); } .f-car { --glow: rgba(251, 210, 0, .26); }
-.cards { display: grid; gap: var(--gap); grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: calc(var(--gap) * 1.5); }
+.cards { display: grid; gap: calc(var(--gap) * 1.5); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: calc(var(--gap) * 1.5); }
 .card { padding: var(--pad); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
 .card p { margin-top: 6px; color: var(--muted); font-size: 15px; }
-.card .ico { margin-bottom: 16px; display: block; }
+.card.tall { display: grid; gap: 28px; padding: 34px; border-radius: 32px; }
+.card.tall h3 { font-size: 23px; line-height: 1.16; letter-spacing: -.02em; } .card.tall p { font-size: var(--t-body); }
+.card.guide { grid-template-columns: minmax(0, 1fr) 220px; align-items: center; } .guide .phone { --w: 220px; }
+.card.steps { grid-template-rows: auto 1fr; }
+.notes { display: grid; gap: 12px; align-self: center; }
+.card.wide { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; padding: 24px 34px; border-radius: 32px; }
+.live { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 24px; background: rgba(38, 41, 52, .8); border: 1px solid rgba(255, 255, 255, .17); }
+.card .live p, .card .card-note p { margin: 0; font-size: 14px; color: #c3c8d4; } .card .live, .card .card-note { font-size: 15px; }
+.badge { min-width: 38px; padding: 5px 9px; border-radius: 9px; font-weight: 700; text-align: center; }
 
 /* A section on a color of its own. */
 .ground { --line: rgba(255, 255, 255, .17); --field-line: rgba(255, 255, 255, .24); --muted: var(--soft); --on-field-muted: var(--soft); --dim: var(--soft); --panel: rgba(255, 255, 255, .07); background: var(--floor); }
 .ground.blue { --floor: linear-gradient(#0a2f5e, #071f40); --soft: #b9cde6; }
-.ground.red { --floor: #b92e10; --soft: #ffdcd0; --stop: #3a0d03; }
+.ground.red { --floor: #b92e10; --soft: #ffe9e2; --stop: #3a0d03; --field-accent: #fff; }
 
 /* Notices: a phone in each card, the notification lying over its edge. */
 .scenes { display: grid; gap: calc(var(--gap) * 1.5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -183,12 +215,8 @@ h3 { font-size: var(--t-h3); line-height: 1.3; }
 .lock .live p { font-size: 4.4cqw; color: #c3c8d4; }
 .lock .badge { padding: 1.2cqw 2.4cqw; border-radius: 2cqw; font-weight: 700; }
 
-/* When / then */
-.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin-top: 40px; }
-.case { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 18px; padding: 22px 0; border-top: 1px solid var(--line); }
-.case .ico { stroke: var(--accent); margin-top: 1px; }
-.case .when { color: var(--muted); font-size: 15px; }
-.case .then { margin-top: 3px; font-weight: 600; font-size: var(--t-h3); line-height: 1.35; }
+/* The cases with no picture, in one line. */
+.also { margin-top: 40px; max-width: 860px; color: var(--muted); font-size: var(--t-lede); }
 
 /* Privacy: a full-width band. */
 .band { color: var(--on-field); }
@@ -248,8 +276,9 @@ footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12
 footer .links { display: flex; gap: 22px; } footer a:hover { color: var(--text); }
 
 @media (max-width: 1000px) {
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .scenes, .cases { grid-template-columns: minmax(0, 1fr); }
+  .cards, .f-stops { grid-template-columns: minmax(0, 1fr); }
+  .f-stops .pair { max-width: 520px; }
+  .scenes { grid-template-columns: minmax(0, 1fr); }
   .scene { grid-template-columns: minmax(0, 1fr) 260px; } .scene .phone { --w: 260px; }
   .trackers { grid-template-columns: minmax(0, 1fr); }
   .band .cols { grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -265,6 +294,9 @@ footer .links { display: flex; gap: 22px; } footer a:hover { color: var(--text);
   .feature { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 28px 18px 32px; border-radius: 26px; }
   .feature:nth-child(even) .phone { order: 0; } .feature .phone { --w: min(100%, 270px); }
   .feature, .feature:nth-child(even) { background: radial-gradient(120% 60% at 50% 70%, var(--glow), transparent 75%), var(--panel); }
+  .f-map { padding-bottom: 0; }
+  .row { margin: 0 -18px; padding: 4px 18px 12px; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 18px; scrollbar-width: none; }
+  .feature .row .phone { --w: 236px; scroll-snap-align: start; }
   .scene { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 26px 18px 30px; border-radius: 26px; }
   .scene .phone { --w: min(100%, 250px); justify-self: center; }
   .note { right: 50%; transform: translateX(50%); width: min(310px, 80vw); top: -14px; } .locked .note { top: 172px; }
@@ -276,9 +308,9 @@ footer .links { display: flex; gap: 22px; } footer a:hover { color: var(--text);
   .contact { flex-direction: column; gap: 4px; padding: 16px 18px; }
 }
 @media (max-width: 560px) {
-  .cards { grid-template-columns: minmax(0, 1fr); }
-  .card { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 16px; }
-  .card .ico { margin: 0; grid-row: span 2; }
+  .card.guide { grid-template-columns: minmax(0, 1fr); } .guide .phone { justify-self: center; --w: min(100%, 250px); }
+  .card.tall { padding: 26px 18px 30px; border-radius: 26px; } .card.wide { padding: 20px 18px; border-radius: 26px; }
+  .pair { gap: 10px; padding-bottom: 28px; } .feature .pair .phone { --w: calc(50% - 5px); --case: 4px; --screen-r: 17px; } .pair .phone + .phone { top: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
